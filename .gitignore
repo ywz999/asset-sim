@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+.venv/
+
+# AWS SAM
+.aws-sam/
+
+# OS
+.DS_Store
+
+# Database (Optional: Comment this out if you want to version control the initial DB)
+# sa_growth_stocks.db

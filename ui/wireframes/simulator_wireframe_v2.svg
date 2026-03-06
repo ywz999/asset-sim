@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <style>
+    .bg{fill:#f6f7fb}
+    .panel{fill:#fff;stroke:#e6e9ef;rx:8;ry:8}
+    .muted{fill:#6b7280;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+    .title{fill:#0f172a;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:20px}
+    .label{fill:#0f172a;font-size:14px}
+    .small{font-size:12px;fill:#374151}
+  </style>
+  <rect width="1400" height="900" class="bg"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="1352" height="56" class="panel"/>
+  <text x="44" y="52" class="title">Projection Simulator (v2)</text>
+  <text x="1220" y="52" class="muted">Scenario ▾  •  Save  •  Export</text>
+
+  <!-- Left: big projection chart -->
+  <rect x="24" y="96" width="900" height="520" class="panel"/>
+  <text x="44" y="124" class="title">Projection</text>
+  <text x="44" y="148" class="muted">Net worth, assets & liabilities over time</text>
+  <!-- axes -->
+  <line x1="64" y1="576" x2="900" y2="576" stroke="#e6e9ef"/>
+  <line x1="64" y1="104" x2="64" y2="576" stroke="#e6e9ef"/>
+  <!-- sample lines / bands -->
+  <path d="M64 520 C200 420, 360 380, 520 320 C680 260, 820 240, 900 220" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <path d="M64 540 C200 500, 360 480, 520 460 C680 440, 820 430, 900 420" fill="none" stroke="#10b981" stroke-width="2" opacity="0.9"/>
+  <path d="M64 560 C200 540, 360 530, 520 520 C680 510, 820 508, 900 506" fill="none" stroke="#f97316" stroke-width="2" opacity="0.9"/>
+
+  <!-- Chart controls (below) -->
+  <rect x="24" y="632" width="900" height="120" class="panel"/>
+  <text x="44" y="660" class="label">Controls</text>
+  <text x="44" y="684" class="small">Range: [start month] — [end month]   •   Simulation: Deterministic / Monte Carlo</text>
+  <text x="44" y="704" class="small">Playback: ◀︎ ◯ ▶︎   •   Step: year / month</text>
+
+  <!-- Right column: parameters & compare -->
+  <rect x="944" y="96" width="420" height="220" class="panel"/>
+  <text x="964" y="124" class="title">Scenario Parameters</text>
+  <text x="964" y="148" class="muted">Portfolio return</text>
+  <rect x="964" y="156" width="320" height="10" fill="#e6e9ef" rx="5"/>
+  <text x="964" y="184" class="muted">Inflation</text>
+  <rect x="964" y="192" width="220" height="10" fill="#e6e9ef" rx="5"/>
+  <text x="964" y="220" class="muted">Tax / Withdrawal rules</text>
+
+  <rect x="944" y="332" width="420" height="240" class="panel"/>
+  <text x="964" y="360" class="title">Compare Scenarios</text>
+  <text x="964" y="388" class="muted">Scenario A  •  Scenario B  •  Scenario C</text>
+  <g transform="translate(964,402)">
+    <rect x="0" y="6" width="380" height="6" fill="#2563eb" rx="3"/>
+    <rect x="0" y="22" width="300" height="6" fill="#10b981" rx="3"/>
+    <rect x="0" y="38" width="150" height="6" fill="#f97316" rx="3"/>
+  </g>
+
+  <!-- Bottom-left: metrics -->
+  <rect x="24" y="764" width="650" height="112" class="panel"/>
+  <text x="44" y="792" class="title">Metrics</text>
+  <text x="44" y="816" class="muted">Probability of reaching target: 72%   •   Median terminal net worth: $1.2M</text>
+
+  <!-- Bottom-right: export / logs -->
+  <rect x="694" y="764" width="230" height="112" class="panel"/>
+  <text x="714" y="792" class="title">Export</text>
+  <text x="714" y="820" class="muted">Export CSV / PDF · Save snapshot</text>
+
+  <rect x="944" y="584" width="420" height="292" class="panel"/>
+  <text x="964" y="612" class="title">Simulation Details</text>
+  <text x="964" y="640" class="muted">Monte Carlo runs: 10,000   •   Seed: auto</text>
+  <text x="964" y="660" class="muted">Confidence bands: 10th—90th percentile</text>
+  <text x="964" y="680" class="muted">Assumptions: returns, inflation, correlated assets</text>
+
+</svg>

@@ -1,0 +1,28 @@
+:root{--bg:#f6f7fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--danger:#ef4444}
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+body{margin:0;background:var(--bg);color:#0f172a}
+.topbar{height:60px;background:#ffffff;border-bottom:1px solid #e6e9ef;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.brand{font-weight:700}
+.controls{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:6px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 2fr 320px;grid-auto-rows:minmax(120px,auto);gap:16px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);padding:12px;border-radius:8px;box-shadow:0 1px 2px rgba(10,20,40,0.04)}
+.card .label{color:var(--muted);font-size:13px}
+.card .value{font-size:20px;font-weight:700;margin-top:8px}
+.chart{grid-row:span 2;background:var(--card);padding:12px;border-radius:8px}
+.chartHeader{display:flex;align-items:center;justify-content:space-between}
+.chartArea{height:240px;margin-top:8px}
+.chartFooter{display:flex;align-items:center;justify-content:space-between;padding-top:8px}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--card);padding:12px;border-radius:8px}
+.tableSection{grid-column:1/-1;background:var(--card);padding:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:8px;color:var(--muted);font-size:13px}
+tbody td{padding:10px;border-top:1px solid #eef2f7}
+.cashflowEditor{grid-column:1/-1;background:var(--card);padding:12px;border-radius:8px}
+.legend{font-size:13px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px}
+.assets{background:#10b981}
+.liabilities{background:#f97316}
+@media (max-width:980px){.grid{grid-template-columns:1fr;}.chart{order:2}.kpis{grid-template-columns:repeat(2,1fr)}.side{order:3}.tableSection{order:4}.cashflowEditor{order:5}}

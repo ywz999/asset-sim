@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <style>
+    .bg{fill:#f6f7fb}
+    .panel{fill:#fff;stroke:#e6e9ef;rx:8;ry:8}
+    .muted{fill:#6b7280;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+    .title{fill:#0f172a;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:18px}
+    .kpi{font-size:18px;fill:#0f172a}
+  </style>
+  <rect width="1200" height="900" class="bg"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1160" height="56" class="panel"/>
+  <text x="36" y="52" class="title">Accounts & Holdings (v2)</text>
+  <text x="1040" y="52" class="muted">Add account  •  Import CSV  •  Export</text>
+
+  <!-- Left: accounts table -->
+  <rect x="20" y="96" width="700" height="620" class="panel"/>
+  <text x="36" y="124" class="title">Accounts</text>
+  <text x="36" y="150" class="muted">Name · Type · Balance · Return · Actions</text>
+
+  <!-- sample rows -->
+  <g transform="translate(36,170)" class="small">
+    <text x="0" y="0" class="muted">Checking</text>
+    <text x="220" y="0">Cash</text>
+    <text x="420" y="0">$4,200</text>
+    <text x="520" y="0">0.0%</text>
+    <text x="640" y="0" class="muted">Edit · Delete</text>
+
+    <text x="0" y="28" class="muted">Brokerage</text>
+    <text x="220" y="28">Stocks</text>
+    <text x="420" y="28">$90,000</text>
+    <text x="520" y="28">6.5%</text>
+    <text x="640" y="28" class="muted">View · Edit</text>
+
+    <text x="0" y="56" class="muted">Roth IRA</text>
+    <text x="220" y="56">Retirement</text>
+    <text x="420" y="56">$45,000</text>
+    <text x="520" y="56">5.0%</text>
+    <text x="640" y="56" class="muted">View · Edit</text>
+  </g>
+
+  <!-- Right: selected account detail -->
+  <rect x="740" y="96" width="420" height="340" class="panel"/>
+  <text x="760" y="124" class="title">Account Detail</text>
+  <text x="760" y="152" class="muted">Brokerage · Stocks</text>
+  <text x="760" y="180" class="kpi">Balance: $90,000</text>
+  <!-- small holdings chart -->
+  <rect x="760" y="200" width="360" height="110" fill="#f8fafc" stroke="#eef2f7" rx="6"/>
+  <text x="770" y="232" class="muted">Holdings breakdown (pie / bar)</text>
+
+  <!-- right-bottom: transactions & actions -->
+  <rect x="740" y="456" width="420" height="260" class="panel"/>
+  <text x="760" y="484" class="title">Transactions</text>
+  <text x="760" y="512" class="muted">Date · Description · Amount · Balance</text>
+  <text x="760" y="540" class="muted">2026-02-01 · Buy AAPL · -$2,000 · $88,000</text>
+
+  <!-- Add account modal (overlay sample) -->
+  <rect x="280" y="280" width="640" height="300" rx="12" ry="12" fill="#ffffff" stroke="#c9d2e6"/>
+  <text x="300" y="314" class="title">Add Account</text>
+  <text x="300" y="344" class="muted">Name</text>
+  <rect x="300" y="352" width="300" height="28" fill="#f3f4f6" rx="6"/>
+  <text x="630" y="344" class="muted">Type</text>
+  <rect x="630" y="352" width="200" height="28" fill="#f3f4f6" rx="6"/>
+  <text x="300" y="394" class="muted">Opening balance</text>
+  <rect x="300" y="402" width="200" height="28" fill="#f3f4f6" rx="6"/>
+  <text x="300" y="444" class="muted">Expected return</text>
+  <rect x="300" y="452" width="200" height="28" fill="#f3f4f6" rx="6"/>
+  <text x="560" y="520" class="muted">Cancel   •   Create account</text>
+</svg>

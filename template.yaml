@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Daily stock portfolio update Lambda function
+
+Parameters:
+  S3BucketName:
+    Type: String
+    Description: S3 bucket name for storing the SQLite database
+    Default: stock-portfolio-db
+
+Resources:
+  # S3 Bucket for database storage
+  DatabaseBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref S3BucketName
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # Lambda function
+  DailyStockUpdateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: daily-stock-portfolio-update
+      CodeUri: .
+      Handler: lambda_handler.lambda_handler
+      Runtime: python3.11
+      Timeout: 300
+      MemorySize: 512
+      Environment:
+        Variables:
+          S3_BUCKET_NAME: !Ref S3BucketName
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref S3BucketName
+      Events:
+        DailySchedule:
+          Type: Schedule
+          Properties:
+            # Cron expression for 4:05 PM PST daily
+            # PST is UTC-8, so 4:05 PM PST = 12:05 AM UTC next day (or 11:05 PM UTC same day in winter)
+            # Using 0:05 UTC which accounts for PST (UTC-8)
+            # Note: During PDT (daylight saving), PST becomes UTC-7
+            Schedule: 'cron(5 0 * * ? *)'
+            Description: Run daily at 4:05 PM PST
+            Enabled: true
+
+  # CloudWatch Log Group
+  FunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${DailyStockUpdateFunction}'
+      RetentionInDays: 30
+
+Outputs:
+  FunctionName:
+    Description: Lambda Function Name
+    Value: !Ref DailyStockUpdateFunction
+
+  FunctionArn:
+    Description: Lambda Function ARN
+    Value: !GetAtt DailyStockUpdateFunction.Arn
+
+  S3BucketName:
+    Description: S3 Bucket for database storage
+    Value: !Ref DatabaseBucket
+
+  ScheduleExpression:
+    Description: EventBridge schedule expression
+    Value: 'cron(5 0 * * ? *)'

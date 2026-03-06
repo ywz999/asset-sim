@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <style>
+    .bg { fill:#f6f7fb }
+    .panel { fill:#ffffff; stroke:#e6e9ef; rx:8; ry:8 }
+    .muted { fill:#6b7280; font-family: Arial, Helvetica, sans-serif; font-size:13px }
+    .title { fill:#0f172a; font-family: Arial, Helvetica, sans-serif; font-weight:700; font-size:18px }
+    .kpi { font-size:22px; font-weight:700; fill:#0f172a }
+  </style>
+  <rect width="1200" height="760" class="bg"/>
+
+  <!-- Topbar -->
+  <rect x="20" y="16" width="1160" height="56" class="panel"/>
+  <text x="36" y="52" class="title">MyMoney — Dashboard</text>
+  <text x="1040" y="52" class="muted">Scenario ▾  •  Export  •  YW</text>
+
+  <!-- KPI cards -->
+  <g transform="translate(20,88)">
+    <rect x="0" y="0" width="280" height="96" class="panel"/>
+    <text x="16" y="28" class="muted">Net worth</text>
+    <text x="16" y="60" class="kpi">$123,456</text>
+
+    <rect x="300" y="0" width="280" height="96" class="panel"/>
+    <text x="316" y="28" class="muted">Monthly cashflow</text>
+    <text x="316" y="60" class="kpi">+$2,350</text>
+
+    <rect x="600" y="0" width="280" height="96" class="panel"/>
+    <text x="616" y="28" class="muted">Liquidity</text>
+    <text x="616" y="60" class="kpi">$12,000</text>
+
+    <rect x="900" y="0" width="280" height="96" class="panel"/>
+    <text x="916" y="28" class="muted">Next event</text>
+    <text x="916" y="60" class="kpi">Car · 12/2027</text>
+  </g>
+
+  <!-- Projection chart area -->
+  <rect x="20" y="200" width="760" height="360" class="panel"/>
+  <text x="36" y="224" class="title">Projection</text>
+  <!-- axes and sample lines -->
+  <line x1="56" y1="524" x2="760" y2="524" stroke="#e6e9ef"/>
+  <line x1="56" y1="220" x2="56" y2="524" stroke="#e6e9ef"/>
+  <path d="M56 480 C160 420, 300 380, 420 320 C540 260, 660 240, 760 220" fill="none" stroke="#10b981" stroke-width="3"/>
+  <path d="M56 520 C160 490, 300 470, 420 450 C540 430, 660 420, 760 410" fill="none" stroke="#f97316" stroke-width="3" opacity="0.9"/>
+  <text x="760" y="240" class="muted" text-anchor="end">Assets / Liabilities</text>
+
+  <!-- Right column panels -->
+  <rect x="800" y="200" width="360" height="180" class="panel"/>
+  <text x="816" y="224" class="title">Quick actions</text>
+  <text x="816" y="252" class="muted">Add income · Add expense · Save scenario</text>
+
+  <rect x="800" y="396" width="360" height="164" class="panel"/>
+  <text x="816" y="420" class="title">Upcoming</text>
+  <text x="816" y="448" class="muted">Car · 12/2027 · $18,000</text>
+  <text x="816" y="470" class="muted">Vacation · 06/2026 · $3,000</text>
+
+  <!-- Accounts table -->
+  <rect x="20" y="580" width="760" height="140" class="panel"/>
+  <text x="36" y="604" class="title">Accounts & Holdings</text>
+  <text x="36" y="632" class="muted">Checking · Cash · $4,200 · 0.0%</text>
+  <text x="36" y="652" class="muted">Brokerage · Stocks · $90,000 · 6.5%</text>
+
+  <!-- Cashflow editor strip -->
+  <rect x="800" y="580" width="360" height="140" class="panel"/>
+  <text x="816" y="604" class="title">Cashflow streams</text>
+  <text x="816" y="632" class="muted">Salary · Recurring · $6,000/mo</text>
+  <text x="816" y="652" class="muted">Rent · Recurring · -$1,800/mo</text>
+
+</svg>

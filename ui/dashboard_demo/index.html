@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finance Dashboard Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MyMoney</div>
+    <div class="controls">
+      <select id="scenarioSelect">
+        <option>Default</option>
+        <option>Aggressive</option>
+        <option>Conservative</option>
+      </select>
+      <button id="exportBtn">Export CSV</button>
+      <div class="avatar">YW</div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="kpis">
+      <div class="card">
+        <div class="label">Net Worth</div>
+        <div class="value" id="netWorth">$123,456</div>
+        <div class="spark" id="sparkNW"></div>
+      </div>
+      <div class="card">
+        <div class="label">Monthly Cashflow</div>
+        <div class="value" id="cashflow">+$2,350</div>
+        <div class="spark" id="sparkCF"></div>
+      </div>
+      <div class="card">
+        <div class="label">Liquidity</div>
+        <div class="value" id="liquidity">$12,000</div>
+      </div>
+      <div class="card">
+        <div class="label">Next Event</div>
+        <div class="value">Car purchase · 12/2027</div>
+      </div>
+    </section>
+
+    <section class="chart">
+      <div class="chartHeader">
+        <h2>Projection</h2>
+        <div class="chartControls">
+          <label>Start</label>
+          <input type="month" id="startMonth">
+          <label>End</label>
+          <input type="month" id="endMonth">
+        </div>
+      </div>
+      <div class="chartArea">
+        <svg id="projectionChart" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="chartFooter">
+        <button id="playSim">Play</button>
+        <div class="legend"><span class="dot assets"></span> Assets <span class="dot liabilities"></span> Liabilities</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>Quick Actions</h3>
+        <button id="addIncome">Add income</button>
+        <button id="addExpense">Add expense</button>
+        <button id="saveScenario">Save scenario</button>
+      </div>
+      <div class="panel">
+        <h3>Upcoming</h3>
+        <ul id="upcoming">
+          <li>Car purchase · 12/2027 · $18,000</li>
+          <li>Vacation · 06/2026 · $3,000</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="tableSection">
+      <h3>Accounts & Holdings</h3>
+      <table id="accounts">
+        <thead><tr><th>Account</th><th>Type</th><th>Balance</th><th>Return</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="cashflowEditor">
+      <h3>Cashflow Streams</h3>
+      <div id="streams"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

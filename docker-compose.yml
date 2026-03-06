@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # Python FastAPI Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: finance-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the SQLite database
+      - ./sa_growth_stocks.db:/app/sa_growth_stocks.db
+    environment:
+      - TARGET_USER_ID=demo-user
+      # Add AWS credentials here if needed for lambda_handler logic locally
+      # - AWS_ACCESS_KEY_ID=...
+      # - AWS_SECRET_ACCESS_KEY=...
+    restart: unless-stopped
+
+  # React Frontend
+  # This service assumes you have a package.json in the root directory.
+  # It will install dependencies and start the dev server.
+  frontend:
+    image: node:18-alpine
+    container_name: finance-frontend
+    working_dir: /app
+    volumes:
+      - ./:/app
+      # Prevent host node_modules from overwriting container node_modules
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    # Install dependencies if missing, then start
+    command: sh -c "npm install && npm start"
+    depends_on:
+      - backend

@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+numpy
+pandas
+fastapi-users[sqlalchemy]
+aiosqlite
+sqlalchemy
+boto3
+requests
+pytest
+pytest-asyncio
+httpx
